@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <nav>
+        <a href="/login/">Login</a> | 
+        <a href="/contact/">Contact</a> | 
+        <a href="/about/">About</a>
+    </nav>
+    <hr>
+
+    {% if username %}
+        <h1>Welcome {{ username }}</h1>
+    {% else %}
+        <h2>Login Form</h2>
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <br><br>
+            <button type="submit">Submit</button>
+        </form>
+    {% endif %}
+</body>
+</html>
